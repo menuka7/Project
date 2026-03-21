@@ -20,28 +20,32 @@ function Login() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),
       });
+
       const data = await res.json();
-      
+
       if (!res.ok) throw new Error(data.message || "Invalid credentials");
 
+      // Store JWT token
       localStorage.setItem("token", data.token);
-      localStorage.setItem("userRole", data.role);
-      
+
+      // Store user role correctly
+      localStorage.setItem("userRole", data.user.role);
+
       // Redirect based on role
-      if (data.role === 'admin') navigate('/admin-dashboard');
-      else if (data.role === 'instructor') navigate('/instructor-dashboard');
-      else navigate('/student-dashboard');
-      
+      if (data.user.role === "admin") navigate("/admin-dashboard");
+      else if (data.user.role === "instructor") navigate("/instructor-dashboard");
+      else navigate("/student-dashboard");
+
     } catch (err) {
       setError(err.message);
     } finally {
       setLoading(false);
     }
   };
+  
 
   return (
     <div className="min-h-screen bg-white flex mt-20">
-      
       {/* Left side - Login Form */}
       <div className="w-full lg:w-1/2 flex items-center justify-center p-8 sm:p-12 lg:p-24">
         <div className="w-full max-w-md">
@@ -107,24 +111,6 @@ function Login() {
             </button>
           </form>
 
-          <div className="mt-8 relative">
-            <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-gray-200"></div>
-            </div>
-            <div className="relative flex justify-center text-sm">
-              <span className="px-4 bg-white text-gray-500">Or continue with</span>
-            </div>
-          </div>
-
-          <div className="mt-8 grid grid-cols-2 gap-4">
-            <button className="flex items-center justify-center py-2.5 px-4 border border-gray-200 rounded-xl shadow-sm bg-white text-sm font-semibold text-gray-700 hover:bg-gray-50 transition-colors">
-              <Chrome className="w-5 h-5 mr-2 text-red-500" /> Google
-            </button>
-            <button className="flex items-center justify-center py-2.5 px-4 border border-gray-200 rounded-xl shadow-sm bg-white text-sm font-semibold text-gray-700 hover:bg-gray-50 transition-colors">
-              <Github className="w-5 h-5 mr-2" /> GitHub
-            </button>
-          </div>
-
           <p className="mt-10 text-center text-sm text-gray-600">
             Don't have an account?{" "}
             <Link to="/register" className="font-bold text-blue-600 hover:text-blue-500">
@@ -141,20 +127,6 @@ function Login() {
           src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80"
           alt="Technology setup"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-indigo-950 via-indigo-900/60 to-transparent"></div>
-        <div className="absolute bottom-0 left-0 right-0 p-16 text-white text-left">
-          <div className="mb-6 flex gap-2">
-            {[1, 2, 3, 4, 5].map((star) => (
-              <svg key={star} className="w-5 h-5 text-yellow-400 fill-current" viewBox="0 0 20 20">
-                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-              </svg>
-            ))}
-          </div>
-          <blockquote className="text-2xl font-bold leading-tight mb-4 text-white drop-shadow-lg">
-            "The platform has completely transformed how I learn. The hands-on approach and direct mentorship skyrocketed my career."
-          </blockquote>
-          <p className="text-indigo-200 font-medium">Emily R. — Software Engineer at TechCorp</p>
-        </div>
       </div>
     </div>
   );

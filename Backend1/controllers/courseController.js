@@ -23,7 +23,7 @@ export const getCourseById = async (req, res) => {
 
 export const getCourses = async(req,res)=>{
 
-const courses = await Course.find().populate("instructor")
+const courses = await Course.find().populate("instructor","name email")
 
 res.json(courses)
 

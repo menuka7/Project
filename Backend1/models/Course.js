@@ -33,7 +33,7 @@ const courseSchema = new mongoose.Schema(
     instructor: {
       type: String,
       required: true,
-      ref: "Instructor",
+      ref: "User",
     },
     title: {
       type: String,
