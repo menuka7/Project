@@ -1,9 +1,9 @@
-
 import User from "../models/userModel.js";
 import jwt from "jsonwebtoken";
 
 // REGISTER
 export const register = async (req, res) => {
+  const result = useSelector(selector());
   try {
     const { name, email, password, role } = req.body;
 
@@ -29,6 +29,8 @@ export const register = async (req, res) => {
 export const login = async (req, res) => {
   try {
     const { email, password } = req.body;
+    console.log("LOGIN EMAIL:", `"${email}"`);
+    console.log("LOGIN PASSWORD:", `"${password}"`);
 
     // Find user
     const user = await User.findOne({ email });
@@ -39,7 +41,9 @@ export const login = async (req, res) => {
     if (!isMatch) return res.status(400).json({ message: "Invalid password" });
 
     // Create JWT
-    const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: "7d" });
+    const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, {
+      expiresIn: "7d",
+    });
 
     // Respond with token + user (without password)
     const { password: pw, ...userData } = user.toObject();
