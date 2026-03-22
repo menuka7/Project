@@ -11,7 +11,7 @@ function Contact() {
   };
 
   return (
-    <div className="bg-gray-50 min-h-screen pt-28 pb-20">
+    <div className="bg-gray-50 min-h-screen pt-26 pb-20">
       
       {/* Page Header */}
       <div className="bg-blue-900 text-white py-16 px-6">
@@ -39,9 +39,9 @@ function Contact() {
                 <div>
                   <h4 className="font-bold text-gray-900 mb-1">Our Headquarters</h4>
                   <p className="text-gray-600 leading-relaxed text-sm">
-                    123 Innovation Drive, Tech District<br />
-                    San Francisco, CA 94105<br />
-                    United States
+                    Near CCRC College<br />
+                    Koteshwor<br />
+                    Lalitpur
                   </p>
                 </div>
               </div>
@@ -53,8 +53,8 @@ function Contact() {
                 <div>
                   <h4 className="font-bold text-gray-900 mb-1">Call Us</h4>
                   <p className="text-gray-600 text-sm">
-                    Admissions: +1 (555) 123-4567<br />
-                    Support: +1 (555) 987-6543
+                    Admissions: 01-5584324<br />
+                    Support: +977-9825488284
                   </p>
                 </div>
               </div>
@@ -125,7 +125,7 @@ function Contact() {
                       type="text" 
                       required 
                       className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors"
-                      placeholder="Jane"
+                      placeholder="first-name"
                     />
                   </div>
                   <div>
@@ -134,7 +134,7 @@ function Contact() {
                       type="text" 
                       required 
                       className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors"
-                      placeholder="Doe"
+                      placeholder="last-name"
                     />
                   </div>
                 </div>
@@ -146,7 +146,7 @@ function Contact() {
                       type="email" 
                       required 
                       className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors"
-                      placeholder="jane@example.com"
+                      placeholder="email@example.com"
                     />
                   </div>
                   <div>
@@ -154,7 +154,7 @@ function Contact() {
                     <input 
                       type="tel" 
                       className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors"
-                      placeholder="+1 (555) 000-0000"
+                      placeholder="+977-0000000000"
                     />
                   </div>
                 </div>

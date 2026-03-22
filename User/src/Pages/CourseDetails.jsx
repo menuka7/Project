@@ -34,8 +34,8 @@ function CourseDetails() {
           numReviews: 124,
           image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&q=80&w=2072",
           instructor: {
-            name: "Alexander Wright",
-            email: "alex@example.com",
+            name: "Sita Chhetri",
+            email: "sita@example.com",
             bio: "Senior Software Engineer with 10+ years of experience at top tech firms. Ex-Google, AWS Certified Solutions Architect.",
             photo: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=200",
             experience: "10 Years",
@@ -75,7 +75,7 @@ function CourseDetails() {
 
       setIsProcessing(true);
 
-      const response = await fetch("http://localhost:5000/api/payment/initiate", {
+      const response = await fetch("http://localhost:5000/api/payment/esewa/initiate", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -290,8 +290,8 @@ function CourseDetails() {
 
             <div className="mb-6">
               <div className="flex items-end justify-between mb-2">
-                <span className="text-4xl font-black text-gray-900">${course.fee}</span>
-                <span className="text-gray-500 line-through font-medium text-lg">${Math.floor(course.fee * 1.25)}</span>
+                <span className="text-4xl font-black text-gray-900">Rs.{course.fee}</span>
+                <span className="text-gray-500 line-through font-medium text-lg">Rs.{Math.floor(course.fee * 1.25)}</span>
               </div>
               <div className="flex items-center text-sm font-bold text-green-600 bg-green-50 px-3 py-1.5 rounded-lg w-fit">
                 <Clock className="w-4 h-4 mr-1.5" /> 20% Discount Active

@@ -37,7 +37,7 @@ export const initiateEsewa = async (req, res) => {
     const secret = process.env.ESEWA_SECRET_KEY || "8g8t8h8m";
 
     // Build signature string
-    const dataString = total_amount=`${amount},transaction_uuid=${transaction_uuid},product_code=${product_code}`;
+    const dataString = `total_amount=${amount},transaction_uuid=${transaction_uuid},product_code=${product_code}`;
     const signature = generateEsewaSignature(secret, dataString);
 
     // Create or update enrollment
@@ -77,5 +77,20 @@ export const initiateEsewa = async (req, res) => {
     });
   } catch (err) {
     res.status(400).json({ message: err.message });
+  }
+};
+export const verifyEsewa = async (req, res) => {
+  try {
+    const { data } = req.body;
+
+    if (!data) {
+      return res.status(400).json({ message: "No payment data provided" });
+    }
+
+    // TODO: decode and validate the eSewa response here
+    // For now, simulate success:
+    return res.status(200).json({ message: "Payment verified successfully" });
+  } catch (err) {
+    return res.status(500).json({ message: "Payment verification failed" });
   }
 };

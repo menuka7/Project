@@ -1,11 +1,10 @@
-import User from "../models/userModel.js";
-import jwt from "jsonwebtoken";
+import User from "../models/User.js"
+import jwt from "jsonwebtoken"
 
-// REGISTER
+// REGISTER controller
 export const register = async (req, res) => {
-  const result = useSelector(selector());
   try {
-    const { name, email, password, role } = req.body;
+    const { name, email, password } = req.body;
 
     // Check if user already exists
     const existingUser = await User.findOne({ email });
@@ -13,43 +12,39 @@ export const register = async (req, res) => {
       return res.status(400).json({ message: "User already exists" });
     }
 
-    // Create user (model pre-save hook will hash password)
-    const user = await User.create({ name, email, password, role });
+    // Create user (password will be hashed in model pre-save hook)
+    const user = await User.create({ name, email, password });
 
-    // Respond with user (without password)
+    // Remove password before sending response
     const { password: pw, ...userData } = user.toObject();
     res.status(201).json({ user: userData });
   } catch (error) {
-    console.error(error);
+    console.error("Error in register:", error);
     res.status(500).json({ message: "Server error" });
   }
 };
 
-// LOGIN
+// LOGIN controller
 export const login = async (req, res) => {
   try {
     const { email, password } = req.body;
-    console.log("LOGIN EMAIL:", `"${email}"`);
-    console.log("LOGIN PASSWORD:", `"${password}"`);
 
-    // Find user
+    // Find user by email
     const user = await User.findOne({ email });
     if (!user) return res.status(400).json({ message: "User not found" });
 
-    // Check password using model method
+    // Compare entered password with hashed password
     const isMatch = await user.matchPassword(password);
     if (!isMatch) return res.status(400).json({ message: "Invalid password" });
 
-    // Create JWT
-    const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, {
-      expiresIn: "7d",
-    });
+    // Generate JWT token
+    const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: "7d" });
 
-    // Respond with token + user (without password)
+    // Remove password before sending response
     const { password: pw, ...userData } = user.toObject();
     res.json({ token, user: userData });
   } catch (error) {
-    console.error(error);
+    console.error("Error in login:", error);
     res.status(500).json({ message: "Server error" });
   }
 };

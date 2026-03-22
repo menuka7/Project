@@ -3,10 +3,10 @@ import { BookOpen, Clock, Award, FileText, CheckCircle, PlayCircle, Calendar, Do
 
 const StudentDashboard = () => {
   const [activeTab, setActiveTab] = useState("overview");
-
   const [enrolledCourses, setEnrolledCourses] = useState([]);
   const [assignments, setAssignments] = useState([]);
 
+  const storedUser = JSON.parse(localStorage.getItem("user"));
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -49,10 +49,13 @@ const StudentDashboard = () => {
             <div className="w-20 h-20 rounded-full bg-blue-100 border-4 border-indigo-500 overflow-hidden shadow-lg">
               <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=200" alt="Student Profile" className="w-full h-full object-cover" />
             </div>
+
             <div>
-              <h1 className="text-3xl font-bold mb-1">Welcome back, John!</h1>
+              <h1 className="text-3xl font-bold mb-1">Welcome back, {storedUser ? storedUser.name : "Student"}!</h1>
               <p className="text-indigo-200">Software Engineering Track • Enrolled Sept 2023</p>
             </div>
+
+
           </div>
           <div className="flex gap-4">
             <div className="bg-indigo-900/50 backdrop-blur-md px-6 py-3 rounded-2xl border border-indigo-800 flex flex-col items-center">

@@ -12,9 +12,11 @@ function Courses() {
   const [selectedLevel, setSelectedLevel] = useState("All");
   const [sortBy, setSortBy] = useState("Popularity");
 
+
   const categories = ["All", "Programming", "Web Development", "Data Science & Analytics", "Graphic Design", "Other"];
   const levels = ["All", "Beginner", "Intermediate", "Advanced"];
 
+  
   useEffect(() => {
     fetch("http://localhost:5000/api/courses")
       .then((res) => res.json())
@@ -152,7 +154,7 @@ function Courses() {
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
                     />
                     <div className="absolute top-3 right-3 bg-white/95 backdrop-blur font-bold px-3 py-1 rounded-lg text-sm text-blue-900 shadow-sm">
-                      ${course.fee}
+                      Rs.{course.fee}
                     </div>
                   </div>
                   

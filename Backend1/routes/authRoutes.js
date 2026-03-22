@@ -1,38 +1,14 @@
 import express from "express";
-import bcrypt from "bcryptjs";
-import jwt from "jsonwebtoken";
-import User from "../models/User.js";
+import { register, login } from "../controllers/authController.js"; 
 
 const router = express.Router();
 
-router.post("/register", async (req, res) => {
-  console.log(req.body); 
-  const { name, email, password, role } = req.body;
+//Route for user registration
+router.post("/register", register)
 
-  // const hashed = await bcrypt.hash(password, 10);
+//Route for user login
+router.post("/login", login)
 
-  const user = await User.create({
-    name,
-    email,
-    password,
-    role
-  });
-
-  res.json(user);
-});
-
-router.post("/login", async (req, res) => {
-  const { email, password } = req.body;
-
-  const user = await User.findOne({ email });
-  if (!user) return res.status(400).json({ message: "User not found" });
-
-  const match = await bcrypt.compare(password, user.password);
-  if (!match) return res.status(400).json({ message: "Invalid password" });
-
-  const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET);
-
-  res.json({ token, user });
-});
 
 export default router;
+

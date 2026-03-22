@@ -202,7 +202,7 @@ function Register() {
               </div>
               <h3 className="text-3xl font-bold text-gray-900 mb-4">Registration Complete!</h3>
               <p className="text-gray-600 mb-8 max-w-sm mx-auto">
-                Your payment was successful and your account has been created. You will be redirected to the login page momentarily.
+                Your account has been created. You will be redirected to the login page momentarily.
               </p>
               <div className="animate-pulse flex items-center justify-center text-blue-600 font-medium">
                 Redirecting you...

@@ -31,7 +31,7 @@ const reviewSchema = new mongoose.Schema(
 const courseSchema = new mongoose.Schema(
   {
     instructor: {
-      type: String,
+      type: mongoose.Schema.Types.ObjectId,
       required: true,
       ref: "User",
     },
