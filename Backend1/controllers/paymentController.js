@@ -34,7 +34,7 @@ export const initiateEsewa = async (req, res) => {
 
     // Use env variables for product code and secret
     const product_code = process.env.ESEWA_PRODUCT_CODE || "EPAYTEST";
-    const secret = process.env.ESEWA_SECRET_KEY || "8g8t8h8m";
+    const secret = process.env.ESEWA_SECRET_KEY || "dummySecret";
 
     // Build signature string
     const dataString = `total_amount=${amount},transaction_uuid=${transaction_uuid},product_code=${product_code}`;
@@ -79,17 +79,41 @@ export const initiateEsewa = async (req, res) => {
     res.status(400).json({ message: err.message });
   }
 };
+
+// @desc    Verify eSewa Payment
+// @route   POST /api/payment/verify
+// @access  Public
 export const verifyEsewa = async (req, res) => {
   try {
     const { data } = req.body;
-
     if (!data) {
       return res.status(400).json({ message: "No payment data provided" });
     }
 
-    // TODO: decode and validate the eSewa response here
-    // For now, simulate success:
-    return res.status(200).json({ message: "Payment verified successfully" });
+    // Decode the base64 payload from eSewa
+    const decoded = JSON.parse(Buffer.from(data, "base64").toString("utf-8"));
+    const { total_amount, transaction_uuid, product_code, signature } = decoded;
+
+    // Recalculate signature using merchant secret
+    const secret = process.env.ESEWA_SECRET_KEY;
+    if (!secret) {
+      return res.status(500).json({ message: "Esewa secret key not configured" });
+    }
+
+    const dataString = `total_amount=${total_amount},transaction_uuid=${transaction_uuid},product_code=${product_code}`;
+    const recalculatedSignature = generateEsewaSignature(secret, dataString);
+
+    if (signature === recalculatedSignature) {
+      // Update enrollment status to Completed
+      await Enrollment.findOneAndUpdate(
+        { transactionId: transaction_uuid },
+        { paymentStatus: "Completed" }
+      );
+
+      return res.status(200).json({ message: "Payment verified successfully" });
+    } else {
+      return res.status(400).json({ message: "Invalid payload signature" });
+    }
   } catch (err) {
     return res.status(500).json({ message: "Payment verification failed" });
   }
